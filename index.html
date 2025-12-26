@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP | Our Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7d8e7a; /* Sage Green */
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                              url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .rsvp-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .header-label {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 0;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-weight: 300;
+        }
+
+        .invitation-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: #555;
+            font-style: italic;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label.section-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #444;
+        }
+
+        input[type="text"], 
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .radio-option {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .radio-option input {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #6a7a67;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rsvp-card">
+        <p class="header-label">RSVP</p>
+        <h1>Melannie & Kris</h1>
+        <h2>MARCH 14 2026</h2>
+
+        <p class="invitation-text">
+            We look forward to celebrating with you. <br>
+            So we have reserved <strong>2 seats</strong> for you. <br>
+            The favor of your response is requested.
+        </p>
+
+        <form action="https://formspree.io/f/xdaokonq" method="POST">
+            <div class="form-group">
+                <label for="name" class="section-label">Full Names</label>
+                <input type="text" id="name" name="name" placeholder="Enter guest names" required>
+            </div>
+
+            <div class="form-group">
+                <label class="section-label">Attendance</label>
+                <label class="radio-option">
+                    <input type="radio" name="attendance" value="attending" required>
+                    Of course, I will attend
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="attendance" value="declining">
+                    Sorry, I can't
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="guest_count" class="section-label">Number of Guests Attending</label>
+                <input type="number" id="guest_count" name="guest_count" placeholder="0" min="0">
+            </div>
+
+            <button type="submit">Submit Response</button>
+        </form>
+    </div>
+
+</body>
+</html>
